@@ -6,8 +6,7 @@ How to make demo app with json api entities:
 1. Run script, for copy files php artisan make:demo 
 2. Make changes in this files:
 
-1)
-config/json-api.php
+1) config/json-api.php
 
 	 'schemas'          => [
           'defaults' => [
@@ -30,8 +29,7 @@ config/json-api.php
           'columns' => [],
 
 
-2) 
-database/seeds/DatabaseSeeder.php
+2) database/seeds/DatabaseSeeder.php
 
  
  use App\Seeds\TeamsTableSeeder;
@@ -46,8 +44,7 @@ database/seeds/DatabaseSeeder.php
       }
 
 
-3)
-app/Models/User.php
+3) app/Models/User.php
 
 	/**
       * @return HasMany
@@ -58,8 +55,8 @@ app/Models/User.php
      }
 
 
-4)
-routes/json-api-v1.php
+4) routes/json-api-v1.php
+
   Route::group(['middleware' => 'auth:api'], function () {
       JsonApi::resource('teams', 'Api\v1\TeamsController');
       JsonApi::resource('skills', 'Api\v1\SkillsController');
@@ -68,8 +65,7 @@ routes/json-api-v1.php
   });
 
 
-5)
-database/migrations/{data}_remove_role_field.php
+5) database/migrations/{data}_remove_role_field.php
 
 	public function up()
     {
