@@ -7,7 +7,6 @@ How to make demo app with json api entities:
 2. Make changes in this files:
 
 1)
-`
 config/json-api.php
 
 	 'schemas'          => [
@@ -29,7 +28,7 @@ config/json-api.php
              'users'  => App\Models\User::class,
           ],
           'columns' => [],
-`
+
 
 2) 
 database/seeds/DatabaseSeeder.php
@@ -62,12 +61,12 @@ app/Models/User.php
 4)
 routes/json-api-v1.php
 
-Route::group(['middleware' => 'auth:api'], function () {
-    JsonApi::resource('teams', 'Api\v1\TeamsController');
-    JsonApi::resource('skills', 'Api\v1\SkillsController');
-    JsonApi::resource('likes', 'Api\v1\LikesController');
-    JsonApi::resource('users', 'Api\v1\UsersController');
-});
+  Route::group(['middleware' => 'auth:api'], function () {
+      JsonApi::resource('teams', 'Api\v1\TeamsController');
+      JsonApi::resource('skills', 'Api\v1\SkillsController');
+      JsonApi::resource('likes', 'Api\v1\LikesController');
+      JsonApi::resource('users', 'Api\v1\UsersController');
+  });
 
 
 5)
