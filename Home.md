@@ -6,7 +6,8 @@ How to make demo app with json api entities:
 2. Make changes in this files:
 
 1) config/json-api.php
-
+config/json-api.php
+``` php
 	 'schemas'          => [
           'defaults' => [
              App\Models\Team::class  => App\JsonApi\Teams\Schema::class,
@@ -16,8 +17,9 @@ How to make demo app with json api entities:
           ],
           'v1'       => [],
       ],
+```
 
-
+``` php
 	 'eloquent-adapter' => [
           'map'     => [
              'teams'  => App\Models\Team::class,
@@ -26,8 +28,8 @@ How to make demo app with json api entities:
              'users'  => App\Models\User::class,
           ],
           'columns' => [],
-
-
+	],	
+```
 2) database/seeds/DatabaseSeeder.php
 
  
