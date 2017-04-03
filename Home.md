@@ -20,15 +20,15 @@ How to make demo app with json api entities:
 ```
 
 ``` php
-	 'eloquent-adapter' => [
-          'map'     => [
-             'teams'  => App\Models\Team::class,
-             'skills' => App\Models\Skill::class,
-             'likes'  => App\Models\Like::class,
-             'users'  => App\Models\User::class,
-          ],
-          'columns' => [],
-	],	
+ 'eloquent-adapter' => [
+     'map'     => [
+        'teams'  => App\Models\Team::class,
+        'skills' => App\Models\Skill::class,
+        'likes'  => App\Models\Like::class,
+        'users'  => App\Models\User::class,
+     ],
+     'columns' => [],
+],	
 ```
 
 2) routes/json-api-v1.php
@@ -50,7 +50,7 @@ Route::group(['middleware' => 'auth:api'], function () {
  */
  public function teams()
  {
-   return $this->belongsToMany(Team::class, 'membership', 'user_id', 'team_id');
+  return $this->belongsToMany(Team::class, 'membership', 'user_id', 'team_id');
  }
 ```
 
