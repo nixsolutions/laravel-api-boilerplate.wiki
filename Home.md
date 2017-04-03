@@ -1,11 +1,12 @@
-Welcome to the laravel-api-boilerplate wiki!
+``Welcome to the laravel-api-boilerplate wiki!
 
 How to make demo app with json api entities:
 
 
 1. Run script, for copy files 
-
-   php artisan make:demo 
+```bash
+ php artisan make:demo
+``` 
 
 2. Make changes in this files:
 
