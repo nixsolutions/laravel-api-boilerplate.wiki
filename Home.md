@@ -48,11 +48,14 @@ Route::group(['middleware' => 'auth:api'], function () {
 	/**
       * @return HasMany
       */
-     public function teams()
-     {
-         return $this->belongsToMany(Team::class, 'membership', 'user_id', 'team_id');
-     }
+   public function teams()
+   {
+       return $this->belongsToMany(Team::class, 'membership', 'user_id', 'team_id');
+   }
 ```
 
 3. Under vagrant from project root 
-$ php artisan migrate && php artisan db:seed --class=JsonApiSeeder
+``` bash
+php artisan migrate 
+php artisan db:seed --class=JsonApiSeeder
+```
