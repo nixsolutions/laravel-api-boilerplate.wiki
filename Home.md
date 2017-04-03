@@ -30,19 +30,16 @@ How to make demo app with json api entities:
           'columns' => [],
 	],	
 ```
-2) database/seeds/DatabaseSeeder.php
 
- ``` php
- use App\Seeds\TeamsTableSeeder;
- use App\Seeds\TeamUsersTableSeeder;
-	.....
+2) routes/json-api-v1.php
 
-	public function run()
-     {
-			.......
-          $this->call(TeamsTableSeeder::class);
-          $this->call(TeamUsersTableSeeder::class);
-      }
+``` php
+Route::group(['middleware' => 'auth:api'], function () {
+    JsonApi::resource('teams', 'Api\v1\TeamsController');
+    JsonApi::resource('skills', 'Api\v1\SkillsController');
+    JsonApi::resource('likes', 'Api\v1\LikesController');
+    JsonApi::resource('users', 'Api\v1\UsersController');
+});
 ```
 
 3) app/Models/User.php
@@ -57,15 +54,5 @@ How to make demo app with json api entities:
      }
 ```
 
-4) routes/json-api-v1.php
-
-``` php
-Route::group(['middleware' => 'auth:api'], function () {
-    JsonApi::resource('teams', 'Api\v1\TeamsController');
-    JsonApi::resource('skills', 'Api\v1\SkillsController');
-    JsonApi::resource('likes', 'Api\v1\LikesController');
-    JsonApi::resource('users', 'Api\v1\UsersController');
-});
-```
-
-3. Under vagrant from project root $ php artisan migrate && php artisan db:seed
+3. Under vagrant from project root 
+$ php artisan migrate && php artisan db:seed --class=JsonApiSeeder
