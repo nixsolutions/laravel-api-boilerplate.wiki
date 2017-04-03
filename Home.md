@@ -8,15 +8,15 @@ How to make demo app with json api entities:
 
 1) config/json-api.php
 ``` php
-	 'schemas'          => [
-          'defaults' => [
-             App\Models\Team::class  => App\JsonApi\Teams\Schema::class,
-             App\Models\Skill::class => App\JsonApi\Skills\Schema::class,
-             App\Models\Like::class  => App\JsonApi\Likes\Schema::class,
-             App\Models\User::class  => App\JsonApi\Users\Schema::class,
-          ],
-          'v1'       => [],
-      ],
+ 'schemas'          => [
+    'defaults' => [
+        App\Models\Team::class  => App\JsonApi\Teams\Schema::class,
+        App\Models\Skill::class => App\JsonApi\Skills\Schema::class,
+        App\Models\Like::class  => App\JsonApi\Likes\Schema::class,
+        App\Models\User::class  => App\JsonApi\Users\Schema::class,
+       ],
+    'v1'       => [],
+  ],
 ```
 
 ``` php
@@ -50,7 +50,7 @@ Route::group(['middleware' => 'auth:api'], function () {
  */
  public function teams()
  {
-    return $this->belongsToMany(Team::class, 'membership', 'user_id', 'team_id');
+   return $this->belongsToMany(Team::class, 'membership', 'user_id', 'team_id');
  }
 ```
 
