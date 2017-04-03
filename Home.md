@@ -70,9 +70,9 @@ How to remove demo json api entities:
  php artisan make:demo-remove
 ``` 
 2. Remove useless data from:
-1) config/json-api.php
-2) routes/json-api-v1.php
-3) app/Models/User.php
+  1) config/json-api.php
+  2) routes/json-api-v1.php
+  3) app/Models/User.php
 
 3. Under vagrant from project root run:
 php artisan migrate:rollback --step=8
