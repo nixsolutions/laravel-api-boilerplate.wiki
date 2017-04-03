@@ -45,13 +45,13 @@ Route::group(['middleware' => 'auth:api'], function () {
 3) app/Models/User.php
 
 ``` php
-	/**
-      * @return HasMany
-      */
-   public function teams()
-   {
-       return $this->belongsToMany(Team::class, 'membership', 'user_id', 'team_id');
-   }
+/**
+ * @return HasMany
+ */
+ public function teams()
+ {
+    return $this->belongsToMany(Team::class, 'membership', 'user_id', 'team_id');
+ }
 ```
 
 3. Under vagrant from project root 
