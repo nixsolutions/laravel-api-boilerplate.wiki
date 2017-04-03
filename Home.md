@@ -75,4 +75,6 @@ How to remove demo json api entities:
   3) app/Models/User.php
 
 3. Under vagrant from project root run:
-php artisan migrate:rollback --step=8
+```bash
+  php artisan migrate:rollback --step=8
+``` 
