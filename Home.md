@@ -5,7 +5,7 @@ How to make demo app with json api entities:
 
 1. Run script, for copy files 
 ``` bash
-   ***php artisan make:demo 
+   php artisan make:demo 
 ```
 
 2. Make changes in this files:
